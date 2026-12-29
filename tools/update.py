@@ -192,7 +192,7 @@ def save():
     stamp = int(TODAY.strftime('%Y%m%d')) * 100 + 1
     m = load('music'); before = len(m['songs']); ids = {s[4] for s in m['songs']}
     m['songs'] = [s for s in m['songs'] if s[4] not in gone and s[5] >= YEAR - 10]; out = before - len(m['songs'])
-    add = [s for s in new if s[4] not in ids]; m['songs'] += add
+    add = [s[:6] + [int(TODAY.strftime('%Y%m%d'))] for s in new if s[4] not in ids]; m['songs'] += add
     f = load('movies'); old = json.dumps([f['films'], f['series']]); films = []
     for x in f['films']: # a film goes only when a whole part has no copies left
         x['v'] = [[p[0]] + [i for i in p[1:] if i not in gone] for p in x['v']]
