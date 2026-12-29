@@ -24,3 +24,7 @@ python3 tools/update.py save
 ```
 
 `find` looks for new songs from Stereogum, Gorilla vs. Bear, Billboard (through Wikipedia) and Anthony Fantano's Loved List, and writes the official videos it finds to `tools/new.json`. Read through that and delete anything that doesn't belong. `dead` finds videos that were taken down. `save` puts the changes in, runs the app's own checks and raises the version numbers. Then commit and push.
+
+## What belongs in crafts.json
+
+Vintage only: the picture is the old, nearly square TV shape, or the show is known to be from before 2005. *Game of Wool* is the one exception. Only videos posted by whoever owns them, no fan uploads.
