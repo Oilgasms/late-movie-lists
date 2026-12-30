@@ -192,7 +192,7 @@ def save():
     stamp = int(TODAY.strftime('%Y%m%d')) * 100 + 1
     m = load('music'); before = len(m['songs']); ids = {s[4] for s in m['songs']}
     m['songs'] = [s for s in m['songs'] if s[4] not in gone and s[5] >= YEAR - 10]; out = before - len(m['songs'])
-    kinds = json.load(open('tools/styles.json', encoding='utf8')) # act: rock, rap, rnb, country, dance, pop, folk or jazz, for the themed nights
+    kinds = json.load(open('tools/styles.json', encoding='utf8')) # act: rock, rap, rnb, country, dance, pop, folk, jazz or ambient, for the themed hours
     style = lambda s: 'country' if s[0] == 'country' else kinds.get(lead(s[1]), '')
     add = [s[:6] + [int(TODAY.strftime('%Y%m%d'))] + ([style(s)] if style(s) else []) for s in new if s[4] not in ids]
     plain = sorted({lead(s[1]) for s in add if len(s) < 8})
