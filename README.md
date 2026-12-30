@@ -11,6 +11,7 @@ The app looks here once a day. If a list is newer than the one it has, it downlo
 | `crafts.json` | Channel 3: the Craft Room |
 | `music.json` | Channel 5: music videos |
 | `archive.json` | Channel 6: old documentaries and engineering films |
+| `xtreme.json` | Channel 7: short films about bikes, skis, waves and cliffs (app 1.17 and up) |
 
 The lists hold titles, lengths and YouTube ids. There are no videos here, and nothing in them runs as a program.
 

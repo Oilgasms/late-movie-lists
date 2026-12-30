@@ -16,7 +16,7 @@ from rules import BAD, LIVE, MARK, REUP, LAB, MLAB, METAL, MET2
 TODAY = datetime.date.today(); YEAR = TODAY.year
 UA = {'User-Agent': 'Mozilla/5.0 (compatible; list-reader/1.0)'}
 YT = {'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/126 Safari/537.36', 'Accept-Language': 'en-CA,en', 'Cookie': 'CONSENT=YES+1'}
-FILES = {'music': 'songs', 'movies': 'films', 'crafts': 'shows', 'archive': 'shows'}
+FILES = {'music': 'songs', 'movies': 'films', 'crafts': 'shows', 'archive': 'shows', 'xtreme': 'shows'}
 norm = lambda s: re.sub(r'[\W_]', '', s.lower().replace('$', 's'))
 lead = lambda a: re.split(r' (?:featuring|feat\.?|ft\.?|and|with|&|x|\+) |, | / ', a, flags=re.I)[0].strip()
 load = lambda k: json.load(open(k + '.json', encoding='utf8'))
@@ -168,8 +168,8 @@ def find():
     print(len(new), 'new songs in tools/new.json. Read through them and delete any that are wrong, live, metal or a different act with the same name.')
 
 def every():
-    m, f, c, a = load('music'), load('movies'), load('crafts'), load('archive')
-    return [s[4] for s in m['songs']] + [i for x in f['films'] for p in x['v'] for i in p[1:]] + [i for s in f['series'] + c['shows'] + a['shows'] for e in s['e'] for i in e[3:]]
+    m, f, c, a, x = (load(k) for k in FILES)
+    return [s[4] for s in m['songs']] + [i for y in f['films'] for p in y['v'] for i in p[1:]] + [i for s in f['series'] + c['shows'] + a['shows'] + x['shows'] for e in s['e'] for i in e[3:]]
 
 def dead():
     l = sorted(set(every())); t = time.time()
@@ -202,10 +202,10 @@ def save():
     def eps(l):
         for s in l: s['e'] = [e[:3] + [i for i in e[3:] if i not in gone] for e in s['e']]; s['e'] = [e for e in s['e'] if len(e) > 3]
         return [s for s in l if s['e']]
-    f['series'] = eps(f['series']); c = load('crafts'); oldc = json.dumps(c['shows']); c['shows'] = eps(c['shows']); a = load('archive'); olda = json.dumps(a['shows']); a['shows'] = eps(a['shows'])
-    changed = {'music': bool(add or out), 'movies': json.dumps([f['films'], f['series']]) != old, 'crafts': json.dumps(c['shows']) != oldc, 'archive': json.dumps(a['shows']) != olda}
-    say = {'music': f"{len(add)} new song{'s' * (len(add) != 1)} on Channel 5" if add else '', 'movies': '', 'crafts': '', 'archive': ''}
-    for k, j in (('music', m), ('movies', f), ('crafts', c), ('archive', a)):
+    f['series'] = eps(f['series']); c = load('crafts'); oldc = json.dumps(c['shows']); c['shows'] = eps(c['shows']); a = load('archive'); olda = json.dumps(a['shows']); a['shows'] = eps(a['shows']); x = load('xtreme'); oldx = json.dumps(x['shows']); x['shows'] = eps(x['shows'])
+    changed = {'music': bool(add or out), 'movies': json.dumps([f['films'], f['series']]) != old, 'crafts': json.dumps(c['shows']) != oldc, 'archive': json.dumps(a['shows']) != olda, 'xtreme': json.dumps(x['shows']) != oldx}
+    say = {'music': f"{len(add)} new song{'s' * (len(add) != 1)} on Channel 5" if add else '', 'movies': '', 'crafts': '', 'archive': '', 'xtreme': ''}
+    for k, j in (('music', m), ('movies', f), ('crafts', c), ('archive', a), ('xtreme', x)):
         if not changed[k]: continue
         j['v'] = v[k] = max(stamp, v[k] + 1); j['say'] = say[k]; write(k, j)
     json.dump(v, open('version.json', 'w')); check()
