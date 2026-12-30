@@ -14,7 +14,8 @@
     movies: { ok: j => all(j.films, film, 200) && j.films.some(f => f.d === 'Alfred Hitchcock') && all(j.series, show, 5) && ['toon', 'rerun', 'oats', 'odd', 'robots'].every(g => j.series.some(s => s.g === g)), use: j => { window.FILMS = j.films; window.SERIES = j.series; } },
     crafts: { ok: j => shelf(j), use: j => { window.CRAFTS = j.shows; } },
     archive: { ok: j => shelf(j), use: j => { window.REELS = j.shows; } },
-    xtreme: { ok: j => shelf(j), use: j => { window.XTREME = j.shows; } }
+    xtreme: { ok: j => shelf(j), use: j => { window.XTREME = j.shows; } },
+    fire: { ok: j => all(j.shows, show, 3) && new Set(j.shows.filter(s => !s.x).map(s => s.k)).size > 2, use: j => { window.FIRES = j.shows; } }
   };
   const got = {}, read = k => { try { return JSON.parse(localStorage[k]); } catch (e) { return null; } };
   const good = (k, j) => { try { return !!j && Number.isInteger(j.v) && KINDS[k].ok(j); } catch (e) { return false; } };

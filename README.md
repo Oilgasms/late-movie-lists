@@ -12,6 +12,7 @@ The app looks here once a day. If a list is newer than the one it has, it downlo
 | `music.json` | Channel 5: music videos |
 | `archive.json` | Channel 6: old documentaries and engineering films |
 | `xtreme.json` | Channel 7: short films about bikes, skis, waves and cliffs (app 1.17 and up) |
+| `fire.json` | Channel 8: fireplaces and campfires. `x` marks the Christmas ones (app 1.26 and up) |
 
 The lists hold titles, lengths and YouTube ids. There are no videos here, and nothing in them runs as a program.
 
