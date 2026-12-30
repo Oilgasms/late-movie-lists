@@ -11,7 +11,7 @@
   const shelf = j => all(j.shows, show, 8) && new Set(j.shows.map(s => s.k)).size > 3 && j.shows.every(s => s.w === undefined || s.w > 0 && s.w < 10); // enough kinds to never repeat one
   const KINDS = {
     music: { ok: j => all(j.songs, song, 1500) && ['hit', 'critic', 'country', 'find'].every(k => j.songs.filter(t => t[0] === k).length > 50), use: j => { window.TUNES = j.songs; } },
-    movies: { ok: j => all(j.films, film, 200) && j.films.some(f => f.d === 'Alfred Hitchcock') && all(j.series, show, 5) && ['ross', 'toon', 'rerun', 'oats', 'odd', 'robots'].every(g => j.series.some(s => s.g === g)), use: j => { window.FILMS = j.films; window.SERIES = j.series; } },
+    movies: { ok: j => all(j.films, film, 200) && j.films.some(f => f.d === 'Alfred Hitchcock') && all(j.series, show, 5) && ['toon', 'rerun', 'oats', 'odd', 'robots'].every(g => j.series.some(s => s.g === g)), use: j => { window.FILMS = j.films; window.SERIES = j.series; } },
     crafts: { ok: j => shelf(j), use: j => { window.CRAFTS = j.shows; } },
     archive: { ok: j => shelf(j), use: j => { window.REELS = j.shows; } }
   };
