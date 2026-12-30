@@ -28,3 +28,5 @@ python3 tools/update.py save
 ## What belongs in crafts.json
 
 Vintage only: the picture is the old, nearly square TV shape, or the show is known to be from before 2005. *Game of Wool* is the one exception. Only videos posted by whoever owns them, no fan uploads.
+
+The shows marked `"g":"ross"` in movies.json only play in app versions before 1.15, which won't take the list without one.
