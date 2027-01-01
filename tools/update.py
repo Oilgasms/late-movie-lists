@@ -113,7 +113,7 @@ def official(c, used):
         first = norm(re.split(r'\s[-–—|:]+\s|["“]| (?:feat|ft)\.? ', t)[0]); trusted = 'ARTIST' in badge or 'VERIF' in badge or 'VEVO' in ch
         if not (same and (trusted or w > 20000) or LAB.search(ch) and (trusted or w > 20000) and first.startswith(ba) and (len(ba) > 4 or first == ba)): continue
         if song and norm(song)[:12] not in nt: continue
-        if not song and (n >= TODAY.month or not first.startswith(ba)): continue
+        if not song and (n >= (YEAR - year) * 12 + TODAY.month or not first.startswith(ba)): continue
         return [kind, artist if song else a, song or title(t, a), secs(l), i, year], t, ch
     return None
 
@@ -191,12 +191,13 @@ def save():
     new, gone = read('tools/new.json'), set(read('tools/dead.json')); v = json.load(open('version.json')); note = []
     stamp = int(TODAY.strftime('%Y%m%d')) * 100 + 1
     m = load('music'); before = len(m['songs']); ids = {s[4] for s in m['songs']}
-    m['songs'] = [s for s in m['songs'] if s[4] not in gone and s[5] >= YEAR - 10]; out = before - len(m['songs'])
+    m['songs'] = [s for s in m['songs'] if s[4] not in gone and (s[5] >= YEAR - 10 or (s + [''] * 8)[7] in ('ambient', 'jazz'))]; out = before - len(m['songs']) # quiet music can be any age
     kinds = json.load(open('tools/styles.json', encoding='utf8')) # act: rock, rap, rnb, country, dance, pop, folk, jazz or ambient, for the themed hours
     style = lambda s: 'country' if s[0] == 'country' else kinds.get(lead(s[1]), '')
     add = [s[:6] + [int(TODAY.strftime('%Y%m%d'))] + ([style(s)] if style(s) else []) for s in new if s[4] not in ids]
     plain = sorted({lead(s[1]) for s in add if len(s) < 8})
-    if plain: print('No style yet (add to tools/styles.json and to the songs):', ', '.join(plain)); m['songs'] += add
+    if plain: print('No style yet (add to tools/styles.json and to the songs):', ', '.join(plain))
+    m['songs'] += add
     f = load('movies'); old = json.dumps([f['films'], f['series']]); films = []
     for x in f['films']: # a film goes only when a whole part has no copies left
         x['v'] = [[p[0]] + [i for i in p[1:] if i not in gone] for p in x['v']]

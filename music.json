@@ -1,5 +1,5 @@
-{"v":2026123104,
-"say":"Quiet Mornings: ambient music on weekend mornings",
+{"v":2027010101,
+"say":"9 new songs on Channel 5",
 "songs":[
 ["country","Jon Pardi","Dirt on My Boots",277,"lheKC1iC0CM",2017,0,"country"],
 ["country","Luke Bryan","Fast",226,"QH35AWCnugg",2017,0,"country"],
@@ -8593,5 +8593,14 @@
 ["find","Sarah Neufeld","We've Got A Lot",227,"QzDelkXDKyU",2016,0,"ambient"],
 ["find","Sarah Neufeld","With Love and Blindness",178,"xYCZcfMLGr4",2021,0,"ambient"],
 ["find","Sarah Neufeld","Forcelessness",269,"GKs-duaQU8o",2015,0,"ambient"],
-["find","Sarah Neufeld","Stories",374,"QPX_4hYSJZo",2021,0,"ambient"]
+["find","Sarah Neufeld","Stories",374,"QPX_4hYSJZo",2021,0,"ambient"],
+["critic","Aesop Rock","Costco",211,"k7lqr5Jttrs",2026,20270101,"rap"],
+["critic","slayr","remember them days",113,"u4GAeAYGAqE",2026,20270101,"rap"],
+["critic","Earth Tongue","Dungeon Vision",237,"jGVcw-fQeik",2026,20270101,"rock"],
+["critic","Genesis Owusu","Life Keeps Going",222,"gluT1ObPmQA",2026,20270101,"rap"],
+["critic","IDK","xcx",176,"Mu9i_hZGWCw",2026,20270101,"rap"],
+["critic","Slayyyter","Cannibalism!",206,"UwzF9AZGhfY",2026,20270101,"pop"],
+["critic","Slayyyter","Nekromantik!",209,"HChwSYA4NKo",2026,20270101,"pop"],
+["critic","Don Toliver","Excavator",213,"_SrosL0WdOQ",2026,20270101,"rap"],
+["critic","Molly Santana","2 Rich",125,"vHWRHqb45rM",2026,20270101,"rap"]
 ]}
